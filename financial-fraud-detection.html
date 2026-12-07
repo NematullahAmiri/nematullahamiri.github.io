@@ -1,1 +1,639 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Fraud Detection | Case Study</title>
+    <meta name="description" content="A machine learning case study on financial fraud detection, transaction risk scoring, and investigation prioritization.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+            color: #263445;
+            background: #f5f7fa;
+        }
+
+        a {
+            color: #1769aa;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        header {
+            background: #142b45;
+            color: white;
+            padding: 22px 8%;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .nav a {
+            color: white;
+            margin-left: 18px;
+        }
+
+        .hero {
+            background: #142b45;
+            color: white;
+            padding: 55px 8% 65px;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 850px;
+            color: #dce7f2;
+            font-size: 17px;
+        }
+
+        .hero img {
+            width: 100%;
+            max-height: 390px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-top: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 22px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: -5px;
+            margin-bottom: 35px;
+        }
+
+        .metric {
+            background: white;
+            padding: 23px;
+            border-radius: 10px;
+            border: 1px solid #e2e8ef;
+            text-align: center;
+        }
+
+        .metric h2 {
+            color: #1769aa;
+            font-size: 28px;
+        }
+
+        .metric p {
+            color: #607080;
+            font-size: 14px;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 22px;
+            border-radius: 10px;
+            border: 1px solid #e2e8ef;
+        }
+
+        .section h2 {
+            color: #142b45;
+            font-size: 23px;
+            margin-bottom: 15px;
+            padding-bottom: 9px;
+            border-bottom: 2px solid #e7edf3;
+        }
+
+        .section h3 {
+            color: #244c70;
+            margin-top: 20px;
+            margin-bottom: 8px;
+        }
+
+        .section p {
+            margin-bottom: 12px;
+        }
+
+        .section ul,
+        .section ol {
+            padding-left: 23px;
+            margin-bottom: 12px;
+        }
+
+        .section li {
+            margin-bottom: 7px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #e1e7ed;
+        }
+
+        th {
+            background: #edf3f8;
+            color: #142b45;
+        }
+
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .screenshots img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #e1e7ed;
+        }
+
+        .screenshot-caption {
+            font-size: 14px;
+            color: #607080;
+            margin-top: 7px;
+        }
+
+        .cta {
+            background: #eaf2f9;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #1769aa;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 6px;
+            margin: 10px 10px 0 0;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #105184;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #142b45;
+            color: #dce7f2;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 29px;
+            }
+
+            .section {
+                padding: 21px;
+            }
+
+            .nav {
+                align-items: flex-start;
+            }
+
+            .nav a {
+                margin-left: 0;
+                margin-right: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="nav">
+        <strong>Amiri | Business Intelligence & Project Analytics</strong>
+        <nav>
+            <a href="index.html">Portfolio Home</a>
+            <a href="https://github.com/NematullahAmiri">GitHub</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Financial Fraud Detection System</h1>
+    <p>
+        A machine learning project focused on identifying suspicious
+        financial transactions, evaluating fraud detection models,
+        and supporting risk-based investigation prioritization.
+    </p>
+
+    <img
+        src="https://raw.githubusercontent.com/NematullahAmiri/Financial-Fraud-Detection/main/images/financial-fraud-detection-banner.png"
+        alt="Financial Fraud Detection Project Banner">
+</section>
+
+<main class="container">
+
+    <section class="metrics">
+        <div class="metric">
+            <h2>1.05M</h2>
+            <p>Transactions Analyzed</p>
+        </div>
+
+        <div class="metric">
+            <h2>1,142</h2>
+            <p>Fraud Cases in Dataset</p>
+        </div>
+
+        <div class="metric">
+            <h2>0.11%</h2>
+            <p>Fraud Prevalence</p>
+        </div>
+
+        <div class="metric">
+            <h2>917:1</h2>
+            <p>Legitimate-to-Fraud Imbalance</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>1. Project Overview</h2>
+
+        <p>
+            Financial institutions process large volumes of transactions
+            and must identify potentially fraudulent activities while
+            managing investigation resources efficiently.
+        </p>
+
+        <p>
+            This project develops a machine learning-based fraud risk
+            scoring workflow using the PaySim synthetic mobile money
+            transaction dataset. It compares classification models and
+            demonstrates how transaction-level risk scores can support
+            investigation prioritization.
+        </p>
+
+        <p>
+            The project combines data analysis, feature engineering,
+            imbalanced classification, model evaluation, and an
+            interactive Streamlit application.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>2. Business Problem</h2>
+
+        <p>
+            Fraud detection presents a challenging analytical problem:
+            fraudulent transactions are rare compared with legitimate
+            transactions. A model that simply predicts every transaction
+            as legitimate may achieve high accuracy while failing to
+            identify fraud.
+        </p>
+
+        <h3>Business questions</h3>
+        <ul>
+            <li>Can transaction data identify patterns associated with fraud?</li>
+            <li>Which machine learning approach provides useful fraud detection performance?</li>
+            <li>How can suspicious transactions be ranked by risk?</li>
+            <li>How can investigation teams prioritize limited review capacity?</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>3. Dataset Understanding</h2>
+
+        <p>
+            The analysis uses the PaySim synthetic mobile money dataset,
+            containing 1,048,575 transactions and 11 original variables.
+        </p>
+
+        <h3>Key dataset characteristics</h3>
+        <ul>
+            <li>Total transactions: 1,048,575</li>
+            <li>Fraudulent transactions: 1,142</li>
+            <li>Legitimate transactions: 1,047,433</li>
+            <li>Fraud prevalence: approximately 0.11%</li>
+            <li>Transaction types: CASH_IN, CASH_OUT, DEBIT, PAYMENT, TRANSFER</li>
+        </ul>
+
+        <p>
+            Fraud cases occurred in the CASH_OUT and TRANSFER transaction
+            categories in this dataset. The severe class imbalance made
+            precision, recall, and Precision-Recall AUC particularly
+            important evaluation measures.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>4. Data Preparation and Feature Engineering</h2>
+
+        <p>
+            Data preparation focused on creating a reliable and
+            operationally relevant modeling dataset.
+        </p>
+
+        <ul>
+            <li>Checked missing values and duplicate records.</li>
+            <li>Reviewed transaction distributions and fraud prevalence.</li>
+            <li>Examined transaction types and fraud patterns.</li>
+            <li>Excluded identifier fields and balance variables from the final feature set.</li>
+            <li>Excluded the constant isFlaggedFraud field.</li>
+            <li>Encoded transaction types for machine learning.</li>
+            <li>Used transaction time step and amount as model features.</li>
+        </ul>
+
+        <h3>Final model input features</h3>
+        <p>
+            The deployed pipeline uses transaction step, transaction
+            amount, and encoded transaction type indicators.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>5. Analytical Methodology</h2>
+
+        <p>
+            A temporal data split was applied to preserve the chronological
+            structure of the transactions and avoid randomly mixing
+            earlier and later observations.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dataset</th>
+                        <th>Time Steps</th>
+                        <th>Transactions</th>
+                        <th>Fraud Cases</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Training</td>
+                        <td>1–37</td>
+                        <td>733,825</td>
+                        <td>430</td>
+                    </tr>
+                    <tr>
+                        <td>Testing</td>
+                        <td>38–95</td>
+                        <td>314,750</td>
+                        <td>712</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Models evaluated</h3>
+        <ul>
+            <li>Decision Tree Classifier</li>
+            <li>Random Forest Classifier</li>
+            <li>XGBoost Classifier</li>
+        </ul>
+
+        <p>
+            Model evaluation considered accuracy, precision, recall,
+            Precision-Recall AUC, and the ability to identify fraud
+            within a limited investigation capacity.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>6. Model Performance and Evaluation</h2>
+
+        <p>
+            The following results were obtained on the temporal test
+            dataset. The results illustrate the trade-offs between
+            different classification approaches.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>PR-AUC</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Random Forest</td>
+                        <td>0.99</td>
+                        <td>0.08</td>
+                        <td>0.29</td>
+                        <td>0.24</td>
+                    </tr>
+                    <tr>
+                        <td>XGBoost</td>
+                        <td>0.95</td>
+                        <td>0.02</td>
+                        <td>0.42</td>
+                        <td>0.16</td>
+                    </tr>
+                    <tr>
+                        <td>Decision Tree</td>
+                        <td>Not reported</td>
+                        <td>Not reported</td>
+                        <td>0.71</td>
+                        <td>0.14</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            The results demonstrate why accuracy alone is insufficient
+            for evaluating fraud detection systems. Random Forest achieved
+            the highest reported PR-AUC, while Decision Tree achieved the
+            highest reported recall.
+        </p>
+
+        <h3>Investigation capacity analysis</h3>
+
+        <p>
+            Under a top-100 transaction investigation budget, the
+            Decision Tree identified 38 fraud cases, compared with
+            19 for XGBoost and 17 for Random Forest.
+        </p>
+
+        <p>
+            This highlights the importance of evaluating models against
+            actual operational constraints rather than relying on a
+            single performance metric.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>7. Interactive Fraud Risk Scoring Application</h2>
+
+        <p>
+            A Streamlit application was developed to demonstrate how
+            the trained XGBoost pipeline can be used to score incoming
+            transaction records and prioritize investigation.
+        </p>
+
+        <h3>Application capabilities</h3>
+        <ul>
+            <li>Upload transaction data in CSV format.</li>
+            <li>Validate required input fields.</li>
+            <li>Generate transaction-level fraud risk scores.</li>
+            <li>Rank transactions by estimated risk.</li>
+            <li>Set investigation capacity.</li>
+            <li>Review prioritized transactions.</li>
+            <li>Download scored transaction results.</li>
+        </ul>
+
+        <h3>Required input fields</h3>
+        <ul>
+            <li><strong>step:</strong> Transaction time step.</li>
+            <li><strong>amount:</strong> Transaction amount.</li>
+            <li><strong>type:</strong> Transaction category.</li>
+            <li><strong>transaction_id:</strong> Optional identifier for tracking records.</li>
+        </ul>
+
+        <div class="screenshots">
+            <div>
+                <img
+                    src="https://raw.githubusercontent.com/NematullahAmiri/Financial-Fraud-Detection/main/images/application_dashboard.png"
+                    alt="Fraud detection application dashboard">
+                <p class="screenshot-caption">Application dashboard</p>
+            </div>
+
+            <div>
+                <img
+                    src="https://raw.githubusercontent.com/NematullahAmiri/Financial-Fraud-Detection/main/images/transaction_risk_scoring.png"
+                    alt="Transaction risk scoring results">
+                <p class="screenshot-caption">Transaction risk scoring</p>
+            </div>
+
+            <div>
+                <img
+                    src="https://raw.githubusercontent.com/NematullahAmiri/Financial-Fraud-Detection/main/images/investigation_prioritization.png"
+                    alt="Fraud investigation prioritization">
+                <p class="screenshot-caption">Investigation prioritization</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>8. Business Recommendations</h2>
+
+        <ol>
+            <li>
+                <strong>Adopt risk-based investigation:</strong>
+                Use transaction risk rankings to help investigators
+                prioritize cases within available review capacity.
+            </li>
+            <li>
+                <strong>Evaluate multiple performance measures:</strong>
+                Monitor precision, recall, PR-AUC, and investigation
+                workload rather than accuracy alone.
+            </li>
+            <li>
+                <strong>Maintain human oversight:</strong>
+                Treat model outputs as decision-support signals requiring
+                further review, not automatic proof of fraud.
+            </li>
+            <li>
+                <strong>Validate with real transaction data:</strong>
+                Conduct additional testing using representative,
+                institution-specific transaction records before any
+                operational deployment.
+            </li>
+            <li>
+                <strong>Monitor model performance:</strong>
+                Review model performance over time and investigate
+                changes in transaction patterns.
+            </li>
+        </ol>
+    </section>
+
+    <section class="section">
+        <h2>9. Limitations and Responsible Use</h2>
+
+        <ul>
+            <li>The project uses a synthetic PaySim dataset, not real banking transactions.</li>
+            <li>Performance may differ substantially in real financial environments.</li>
+            <li>Model risk scores are ranking signals, not calibrated probabilities of fraud.</li>
+            <li>The application is a demonstration and is not integrated with a live banking system.</li>
+            <li>Human investigation and institutional validation are essential before operational use.</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <h2>10. Tools and Technologies</h2>
+
+        <p>
+            Python, Pandas, NumPy, Scikit-learn, XGBoost,
+            Matplotlib, Seaborn, Joblib, Streamlit, Jupyter Notebook,
+            and GitHub.
+        </p>
+    </section>
+
+    <section class="section">
+        <h2>11. Project Resources</h2>
+
+        <p>
+            Explore the source code, analytical notebook, model artifacts,
+            documentation, and application files in the project repository.
+        </p>
+
+        <div class="cta">
+            <a class="button"
+               href="https://github.com/NematullahAmiri/Financial-Fraud-Detection"
+               target="_blank"
+               rel="noopener noreferrer">
+                View GitHub Repository
+            </a>
+
+            <a class="button"
+               href="index.html">
+                Back to Portfolio
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Financial Fraud Detection | Data Science & Business Intelligence Portfolio</p>
+    <p>Developed by Nematullah Amiri</p>
+</footer>
+
+</body>
+</html>
